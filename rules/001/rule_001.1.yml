@@ -8,9 +8,11 @@ author: FSOC-1
 tags:
     - attack.t1105
     - attack.command-and-control
+
 logsource:
     category: process_creation
     product: linux
+
 detection:
     selection_binary:
         Image|endswith:
@@ -21,11 +23,13 @@ detection:
             - '/sftp'
             - '/ftp'
             - '/tftp'
+
     selection_volatile_paths:
         CommandLine|contains:
             - '/tmp/'
             - '/dev/shm/'
             - '/var/tmp/'
+
     selection_remote_url:
         CommandLine|contains:
             - 'http://'
@@ -35,13 +39,17 @@ detection:
             - 'scp://'
             - 'tftp://'
             - 'rsync://'
+
     selection_remote_host:
         CommandLine|contains|all:
             - '@'
             - ':'
+
     condition: selection_binary and (selection_volatile_paths or selection_remote_url or selection_remote_host)
+
 falsepositives:
     - Legitimate administrative file transfer
     - Software installation and update activity
     - System maintenance scripts
+    
 level: informational
