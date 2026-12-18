@@ -8,9 +8,11 @@ author: FSOC-1
 tags:
     - attack.t1569.003
     - attack.execution
+
 logsource:
     category: process_creation
     product: linux
+
 detection:
     selection:
         CommandLine|contains:
@@ -22,10 +24,13 @@ detection:
             - 'systemctl disable '
             - 'systemctl daemon-reload '
             - 'systemctl status '
+
     condition: selection
+
 falsepositives:
     - Legitimate system administration
     - Software installation and package management
     - Configuration management tools
     - System maintenance
+    
 level: low

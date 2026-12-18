@@ -1,8 +1,12 @@
 title: Rule  - account creation on linux host
-status: experimental
 id: adb29799-d7cf-498d-8849-4e6ebd31121c
+status: experimental
 description: this rule detects account creation on a linux host
-author: bap
+references:
+    - https://attack.mitre.org/techniques/T1087/002/
+author: FSOC-1
+tags:
+    - attack.t1087.002
 
 logsource:
     category: process_creation
@@ -21,11 +25,5 @@ detection:
 
 falsepositives:
     - Normal administrative activity
-
-tags:
-    - attack.t1087.002
-
-references:
-    - https://attack.mitre.org/techniques/T1087/002/
 
 level: low

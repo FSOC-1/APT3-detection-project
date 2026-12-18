@@ -1,8 +1,12 @@
 title: Rule  - user discovery on linux host
-status: experimental
 id: adb2978c-d7cf-498d-8849-4e6ebd31121c
+status: experimental
 description: this rule detects user discovery on a linux host
-author: bap
+references:
+    - https://attack.mitre.org/techniques/T1033/
+author: FSOC-1
+tags:
+    - attack.t1033
 
 logsource:
     category: process_creation
@@ -27,12 +31,6 @@ detection:
     condition:
 
 falsepositives:
-    - legitamate administrative activity
+    - legitimate administrative activity
 
-tags:
-    - attack.t1033
-
-references:
-    - https://attack.mitre.org/techniques/T1033/
-
-level: {}
+level: informational

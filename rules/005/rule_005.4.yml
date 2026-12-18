@@ -9,9 +9,11 @@ tags:
     - attack.t1543.002
     - attack.persistence
     - attack.privilege-escalation
+
 logsource:
     category: process_creation
     product: linux
+
 detection:
     selection_binary:
         Image|endswith:
@@ -19,13 +21,17 @@ detection:
             - '/cp'
             - '/install'
             - '/ln'
+
     selection_systemd_paths:
         CommandLine|contains:
             - '/etc/systemd/system/'
             - '/usr/lib/systemd/system/'
             - '/lib/systemd/system/'
             - '/run/systemd/system/'
+
     condition: selection_binary and selection_systemd_paths
+
 falsepositives:
     - Legitimate service installation or updates on a Linux host
+    
 level: informational

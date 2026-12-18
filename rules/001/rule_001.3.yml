@@ -8,21 +8,27 @@ author: FSOC-1
 tags:
     - attack.t1059.004
     - attack.execution
+
 logsource:
     category: process_creation
     product: linux
+
 detection:
     selection_binary:
         Image|endswith:
             - '/sh'
             - '/zsh'
             - '/bash'
+
     selection_suspicious_path:
         CommandLine|contains:
             - '/tmp/'
             - '/dev/shm/'
             - '/var/tmp'
+
     condition: selection_binary and selection_suspicious_path
+
 falsepositives:
     - Unknown
+    
 level: informational

@@ -1,8 +1,12 @@
 title: Rule  - local account modification on linux host
-status: experimental
 id: adb297c8-d7cf-498d-8849-4e6ebd31121c
+status: experimental
 description: this rule detects local account modification on a linux host
-author: bap
+references:
+    - https://attack.mitre.org/techniques/T1098/007/
+author: FSOC-1
+tags:
+    - attack.t1098.007
 
 logsource:
     category: process_creation
@@ -22,12 +26,6 @@ detection:
 
 falsepositives:
     - Unknown
-
-tags:
-    - attack.t1098.007
-
-references:
-    - https://attack.mitre.org/techniques/T1098/007/
 
 level: medium
 

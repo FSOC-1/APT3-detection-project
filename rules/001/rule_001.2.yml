@@ -8,21 +8,27 @@ author: FSOC-1
 tags:
     - attack.t1222.002
     - attack.defense-evasion
+
 logsource:
     category: process_creation
     product: linux
+
 detection:
     selection_binary:
         Image|endswith:
             - '/chmod'
+
     selection_executable_flags:
         CommandLine|contains:
             - '+x'
             - '777'
             - '755'
             - '700'
+
     condition: selection_binary and selection_executable_flags
+
 falsepositives:
     - New software implementation
     - Maintenance windows
+    
 level: informational
